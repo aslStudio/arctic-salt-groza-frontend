@@ -1,0 +1,76 @@
+@use '../../styles/tokens' as *;
+
+.know {
+  @include dashed-top;
+  padding: 110px $pad 56px;
+  text-align: center;
+
+  @include mobile {
+    padding: 56px $pad-m 32px;
+  }
+}
+
+.h2 {
+  font-family: $font-serif;
+  font-weight: 400;
+  font-size: clamp(40px, 5.6vw, 80px);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin-top: 22px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 48px;
+  text-align: left;
+  border-top: 1px dashed $line;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    margin-top: 32px;
+  }
+}
+
+.col {
+  padding: 36px 36px 40px;
+  border-right: 1px dashed $line;
+  transition: background 0.4s $ease-out;
+
+  &:last-child {
+    border-right: 0;
+  }
+
+  @include hover {
+    background: rgba($paper-light, 0.9);
+  }
+
+  h3 {
+    font-family: $font-serif;
+    font-weight: 400;
+    font-size: clamp(30px, 2.64vw, 38px);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  p {
+    line-height: 1.6;
+    margin-bottom: 22px;
+  }
+
+  @include mobile {
+    padding: 24px 0;
+    border-right: 0;
+    border-bottom: 1px dashed $line;
+    &:last-child {
+      border-bottom: 0;
+    }
+    p {
+      font-size: 13px;
+    }
+  }
+}
+
+.link {
+  @include underline-link;
+}

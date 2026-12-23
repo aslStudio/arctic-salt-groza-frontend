@@ -1,0 +1,66 @@
+@use '../../styles/tokens' as *;
+
+.about {
+  @include dashed-top;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr auto;
+  gap: 56px;
+  align-items: center;
+  padding: 56px $pad;
+
+  @include tablet {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  @include mobile {
+    padding: 40px $pad-m;
+  }
+}
+
+.text {
+  font-size: 16px;
+  line-height: 1.65;
+  max-width: 620px;
+
+  @include mobile {
+    font-size: 14px;
+  }
+}
+
+.stats {
+  display: flex;
+  gap: 44px;
+
+  div {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+
+  b {
+    display: block;
+    font-family: $font-serif;
+    font-weight: 400;
+    font-size: 52px;
+    line-height: 1;
+    letter-spacing: 0;
+    margin-bottom: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @include mobile {
+    gap: 24px;
+    b {
+      font-size: 40px;
+    }
+    div {
+      font-size: 10px;
+    }
+  }
+}
+
+.link {
+  @include underline-link;
+}

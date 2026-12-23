@@ -1,0 +1,279 @@
+@use '../../styles/tokens' as *;
+
+.consult {
+  margin: 0 $pad 110px;
+  border: 1.5px solid $ink;
+  border-radius: 34px;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  overflow: hidden;
+  background: $paper-light;
+
+  @include tablet {
+    grid-template-columns: 1fr;
+  }
+
+  @include mobile {
+    margin: 32px $pad-m 56px;
+    border-radius: 26px;
+  }
+}
+
+.left {
+  padding: 52px;
+  border-right: 1px dashed $line;
+  display: flex;
+  flex-direction: column;
+
+  p {
+    line-height: 1.6;
+    max-width: 420px;
+  }
+
+  @include tablet {
+    border-right: 0;
+    border-bottom: 1px dashed $line;
+  }
+
+  @include mobile {
+    padding: 28px 20px;
+    p {
+      font-size: 13px;
+    }
+  }
+}
+
+.h2 {
+  font-family: $font-serif;
+  font-weight: 400;
+  font-size: clamp(38px, 4vw, 58px);
+  line-height: 0.98;
+  margin: 18px 0 20px;
+
+  @include mobile {
+    margin: 14px 0 12px;
+  }
+}
+
+.expert {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 36px;
+
+  img {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    filter: grayscale(1);
+    border: 1.5px solid $ink;
+  }
+
+  b {
+    display: block;
+    font-weight: 500;
+  }
+
+  span {
+    font-size: 13px;
+    opacity: 0.7;
+  }
+
+  @include mobile {
+    padding-top: 20px;
+    img {
+      width: 52px;
+      height: 52px;
+    }
+    b {
+      font-size: 13px;
+    }
+    span {
+      font-size: 11px;
+    }
+  }
+}
+
+.form {
+  padding: 52px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-content: start;
+
+  @include mobile {
+    padding: 20px;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.optional {
+  @include mobile {
+    display: none !important;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+
+  input,
+  textarea {
+    height: 52px;
+    border: 1.5px solid $ink;
+    border-radius: 16px;
+    background: $paper;
+    padding: 0 16px;
+    font-size: 15px;
+    letter-spacing: 0;
+    text-transform: none;
+    outline: none;
+    transition:
+      box-shadow 0.3s $ease-out,
+      background 0.3s;
+
+    &:focus {
+      background: #fff;
+      box-shadow: 4px 4px 0 rgba($ink, 0.9);
+    }
+  }
+
+  textarea {
+    height: 120px;
+    padding: 14px 16px;
+    resize: vertical;
+  }
+
+  @include mobile {
+    font-size: 10px;
+    input {
+      height: 46px;
+    }
+    textarea {
+      height: 96px;
+    }
+  }
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  cursor: pointer;
+
+  input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  i {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    border: 1.5px solid $ink;
+    border-radius: 6px;
+    flex: none;
+    transition: background 0.25s;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 1px;
+      width: 5px;
+      height: 10px;
+      border: solid $paper;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg) scale(0);
+      transition: transform 0.3s $ease-spring;
+    }
+  }
+
+  input:checked + i {
+    background: $ink;
+    &::after {
+      transform: rotate(45deg) scale(1);
+    }
+  }
+
+  input:focus-visible + i {
+    outline: 2px solid $ink;
+    outline-offset: 2px;
+  }
+
+  @include mobile {
+    font-size: 11px;
+  }
+}
+
+.submit {
+  @include mobile {
+    width: calc(100% - 5px);
+    height: 54px;
+    font-size: 13px;
+  }
+  &:disabled {
+    opacity: 0.7;
+    cursor: progress;
+  }
+}
+
+.done {
+  padding: 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 14px;
+  animation: doneIn 0.7s $ease-out both;
+
+  h3 {
+    font-family: $font-serif;
+    font-weight: 400;
+    font-size: 44px;
+    line-height: 1;
+  }
+
+  p {
+    opacity: 0.75;
+    margin-bottom: 14px;
+  }
+
+  @include mobile {
+    padding: 28px 20px;
+    h3 {
+      font-size: 32px;
+    }
+  }
+}
+
+.doneMark {
+  font-size: 40px;
+  animation: spinIn 1.2s $ease-spring both;
+}
+
+@keyframes doneIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes spinIn {
+  from {
+    transform: rotate(-180deg) scale(0);
+  }
+}

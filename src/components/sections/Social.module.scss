@@ -1,0 +1,91 @@
+@use '../../styles/tokens' as *;
+
+.soc {
+  padding: 0 $pad 96px;
+
+  @include mobile {
+    @include dashed-top;
+    padding: 40px $pad-m 8px;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 40px;
+
+  @include tablet {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  @include mobile {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 18px;
+  }
+}
+
+.pill {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 96px;
+  padding: 0 28px;
+  border: 1.5px solid $ink;
+  border-radius: 999px;
+  transition: color 0.45s $ease-out;
+
+  // заливка «наплывает» снизу
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: $ink;
+    transform: translateY(101%);
+    border-radius: 50% 50% 0 0 / 30% 30% 0 0;
+    transition:
+      transform 0.55s $ease-out,
+      border-radius 0.55s $ease-out;
+    z-index: -1;
+  }
+
+  @include hover {
+    color: $paper;
+    &::before {
+      transform: none;
+      border-radius: 0;
+    }
+  }
+
+  @include mobile {
+    height: 48px;
+    padding: 0;
+    justify-content: center;
+  }
+}
+
+.name {
+  font-family: $font-serif;
+  font-size: 36px;
+
+  @include mobile {
+    font-family: $font-mono;
+    font-size: 12px;
+  }
+}
+
+.handle {
+  font-size: 12px;
+  opacity: 0.75;
+  white-space: nowrap;
+
+  @include mobile {
+    display: none;
+  }
+}

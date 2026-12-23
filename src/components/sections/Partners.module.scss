@@ -1,0 +1,84 @@
+@use '../../styles/tokens' as *;
+
+.ptn {
+  @include dashed-top;
+  padding: 72px 0;
+  overflow: hidden;
+
+  @include mobile {
+    padding: 44px 0;
+  }
+}
+
+.eye {
+  margin-bottom: 36px;
+  @include mobile {
+    margin-bottom: 24px;
+  }
+}
+
+.viewport {
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.track {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  animation: marquee 50s linear infinite;
+
+  @include hover {
+    animation-play-state: paused;
+  }
+
+  @include mobile {
+    gap: 12px;
+    animation-duration: 36s;
+  }
+}
+
+.tile {
+  width: 180px;
+  height: 96px;
+  border: 1px dashed $line-soft;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: $paper-light;
+  transition: transform 0.4s $ease-out;
+
+  img {
+    max-width: 100%;
+    max-height: 100%;
+    filter: grayscale(1) contrast(1.05);
+    opacity: 0.8;
+    mix-blend-mode: multiply;
+    transition:
+      filter 0.4s,
+      opacity 0.4s;
+  }
+
+  @include hover {
+    transform: translateY(-4px);
+    img {
+      filter: none;
+      opacity: 1;
+    }
+  }
+
+  @include mobile {
+    width: 130px;
+    height: 72px;
+    padding: 12px;
+    border-radius: 16px;
+  }
+}
+
+@keyframes marquee {
+  to {
+    // сдвиг на половину трека + половину gap — бесшовная петля
+    transform: translateX(calc(-50% - 10px));
+  }
+}

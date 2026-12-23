@@ -1,0 +1,104 @@
+@use '../../styles/tokens' as *;
+
+// Кнопка-«пилюля» со штрихованной тенью-подложкой, как в макете.
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  height: 60px;
+  padding: 0 38px;
+  border-radius: 999px;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $paper;
+  white-space: nowrap;
+  cursor: pointer;
+
+  // лицевая сторона
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: $ink;
+    border: 1.5px solid $ink;
+    z-index: -1;
+    transition: transform 0.35s $ease-out;
+  }
+
+  // штрихованная тень
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    transform: translate(5px, 5px);
+    background: repeating-conic-gradient($ink 0 25%, transparent 0 50%) 0 0 / 4px 4px;
+    border: 1.5px solid $ink;
+    z-index: -2;
+    transition: transform 0.35s $ease-out;
+  }
+
+  .label,
+  .arrow {
+    transition: transform 0.35s $ease-out;
+  }
+
+  @include hover {
+    &::after,
+    .label {
+      transform: translate(2px, 2px);
+    }
+    &::before {
+      transform: translate(4px, 4px);
+    }
+    .arrow {
+      transform: translate(8px, 2px);
+    }
+  }
+
+  &:active {
+    &::after,
+    .label,
+    .arrow {
+      transform: translate(5px, 5px);
+      transition-duration: 0.08s;
+    }
+  }
+}
+
+.light {
+  color: $ink;
+  &::after {
+    background: $paper-light;
+  }
+}
+
+.wide {
+  display: flex;
+  width: calc(100% - 5px);
+  height: 84px;
+
+  .label {
+    font-family: $font-serif;
+    font-size: 38px;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  @include mobile {
+    height: 60px;
+    .label {
+      font-size: 24px;
+    }
+  }
+}
+
+.arrow {
+  font-weight: 400;
+  font-size: 19px;
+}

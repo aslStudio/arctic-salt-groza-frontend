@@ -1,0 +1,95 @@
+@use '../../styles/tokens' as *;
+
+.ft {
+  @include dashed-top;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 40px;
+  padding: 56px $pad 40px;
+  font-size: 14px;
+  line-height: 2;
+
+  a {
+    display: block;
+    width: fit-content;
+    background: linear-gradient($ink, $ink) left 88% / 0 1px no-repeat;
+    transition: background-size 0.4s $ease-out;
+
+    @include hover {
+      background-size: 100% 1px;
+    }
+  }
+
+  @include tablet {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @include mobile {
+    display: block;
+    padding: 28px $pad-m 32px;
+    font-size: 12px;
+    line-height: 1.9;
+  }
+}
+
+.brand img {
+  height: 48px;
+  margin-bottom: 14px;
+
+  @include mobile {
+    height: 40px;
+    margin-bottom: 12px;
+  }
+}
+
+.legal {
+  opacity: 0.7;
+  @include mobile {
+    display: none;
+  }
+}
+
+.col {
+  h4 {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    opacity: 0.6;
+    font-weight: 500;
+  }
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.mobileContacts {
+  display: none;
+  @include mobile {
+    display: block;
+  }
+}
+
+.cp {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  opacity: 0.6;
+  border-top: 1px dashed rgba(30, 40, 48, 0.4);
+  padding-top: 20px;
+  margin-top: 20px;
+
+  @include mobile {
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+}
+
+.cpSoc {
+  @include mobile {
+    display: none;
+  }
+}

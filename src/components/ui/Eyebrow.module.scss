@@ -1,0 +1,42 @@
+@use '../../styles/tokens' as *;
+
+.eye {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $ink;
+
+  i {
+    font-style: normal;
+    font-size: 17px;
+    opacity: 0.7;
+    display: inline-block;
+    animation: spin 14s linear infinite;
+  }
+
+  i:last-child {
+    animation-direction: reverse;
+  }
+
+  @include mobile {
+    font-size: 11px;
+    gap: 8px;
+    i {
+      font-size: 14px;
+    }
+  }
+}
+
+.left {
+  justify-content: flex-start;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

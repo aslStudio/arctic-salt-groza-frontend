@@ -1,0 +1,297 @@
+@use '../../styles/tokens' as *;
+
+.cat {
+  @include dashed-top;
+  padding: 110px $pad 120px;
+  text-align: center;
+
+  > * {
+    max-width: 1344px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  @include mobile {
+    padding: 56px $pad-m 64px;
+  }
+}
+
+.h2 {
+  font-family: $font-serif;
+  font-weight: 400;
+  font-size: clamp(40px, 5.6vw, 80px);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin: 22px 0 36px;
+
+  @include mobile {
+    margin: 14px 0 24px;
+  }
+}
+
+.pills {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 56px;
+
+  button {
+    height: 44px;
+    padding: 0 22px;
+    border: 1.5px solid $ink;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 14px;
+    flex: none;
+    transition:
+      background 0.3s $ease-out,
+      color 0.3s $ease-out,
+      transform 0.2s;
+
+    @include hover {
+      background: rgba($ink, 0.08);
+    }
+    &:active {
+      transform: scale(0.96);
+    }
+  }
+
+  .on,
+  .on:hover {
+    background: $ink;
+    color: $paper;
+  }
+
+  @include mobile {
+    justify-content: flex-start;
+    overflow-x: auto;
+    margin: 0 (-$pad-m) 28px;
+    padding: 0 $pad-m 4px;
+    gap: 8px;
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+    button {
+      height: 38px;
+      padding: 0 14px;
+      font-size: 12px;
+    }
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 64px 32px;
+  margin: 0 auto 72px;
+  min-height: 200px;
+
+  @include tablet {
+    gap: 48px 20px;
+  }
+
+  @include mobile {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 12px;
+    margin-bottom: 40px;
+  }
+}
+
+.empty {
+  grid-column: 1 / -1;
+  align-self: center;
+  opacity: 0.7;
+  animation: cardIn 0.6s $ease-out both;
+}
+
+.card {
+  position: relative;
+  text-align: center;
+  animation: cardIn 0.7s $ease-out both;
+}
+
+.mediaWrap {
+  position: relative;
+}
+
+.media {
+  position: relative;
+  display: block;
+  border-radius: 26px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: $stone;
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s $ease-out;
+  }
+
+  @include hover {
+    img {
+      transform: scale(1.05);
+    }
+  }
+
+  @include mobile {
+    border-radius: 18px;
+  }
+}
+
+.plus {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: $paper-light;
+  border: 1.5px solid $ink;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  line-height: 1;
+  transition:
+    transform 0.4s $ease-spring,
+    background 0.25s,
+    color 0.25s;
+
+  @include hover {
+    transform: rotate(90deg) scale(1.08);
+    background: $ink;
+    color: $paper;
+  }
+  &:active {
+    transform: scale(0.9);
+  }
+
+  @include mobile {
+    width: 38px;
+    height: 38px;
+    right: 8px;
+    bottom: 8px;
+    font-size: 20px;
+  }
+}
+
+.plusDone {
+  background: $ink;
+  color: $paper;
+  font-size: 20px;
+  @include hover {
+    transform: scale(1.08);
+  }
+}
+
+.plusPop {
+  display: inline-block;
+  animation: pop 0.45s $ease-spring;
+}
+
+.title {
+  font-family: $font-serif;
+  font-weight: 400;
+  font-size: clamp(28px, 2.64vw, 38px);
+  line-height: 1;
+  margin: 26px 0 18px;
+
+  a {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 7px;
+    text-decoration-color: rgba($ink, 1);
+    transition: text-underline-offset 0.3s $ease-out;
+
+    @include hover {
+      text-underline-offset: 3px;
+    }
+  }
+
+  @include mobile {
+    font-size: 22px;
+    margin: 14px 0 10px;
+    a {
+      text-underline-offset: 4px;
+    }
+  }
+}
+
+.weights {
+  display: inline-flex;
+  gap: 8px;
+
+  button {
+    height: 34px;
+    padding: 0 14px;
+    border: 1.5px solid $ink;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 13px;
+    transition:
+      background 0.25s,
+      color 0.25s;
+  }
+
+  .on {
+    background: $ink;
+    color: $paper;
+  }
+
+  @include mobile {
+    gap: 4px;
+    button {
+      height: 28px;
+      padding: 0 9px;
+      font-size: 11px;
+    }
+  }
+}
+
+.price {
+  font-size: 18px;
+  font-weight: 500;
+  margin-top: 16px;
+  letter-spacing: 0.02em;
+  overflow: hidden;
+
+  @include mobile {
+    font-size: 14px;
+    margin-top: 10px;
+  }
+}
+
+.priceVal {
+  display: inline-block;
+  animation: priceIn 0.45s $ease-out;
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.3) rotate(-30deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes priceIn {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}

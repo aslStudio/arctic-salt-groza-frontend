@@ -1,0 +1,119 @@
+@use '../../styles/tokens' as *;
+
+.nl {
+  @include dashed-top;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 44px $pad;
+
+  @include tablet {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  @include mobile {
+    border-top: 0;
+    display: block;
+    padding: 20px $pad-m 44px;
+  }
+}
+
+.title {
+  font-family: $font-serif;
+  font-size: 44px;
+  white-space: nowrap;
+
+  @include mobile {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 12px;
+  }
+}
+
+.form {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  min-width: 280px;
+
+  @include mobile {
+    gap: 8px;
+  }
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 56px;
+  border: 1.5px solid $ink;
+  border-radius: 999px;
+  padding: 0 24px;
+  font-size: 14px;
+  background: $paper-light;
+  outline: none;
+  transition: box-shadow 0.3s $ease-out;
+
+  &::placeholder {
+    color: rgba($ink, 0.85);
+  }
+  &:focus {
+    box-shadow: 4px 4px 0 rgba($ink, 0.9);
+  }
+
+  @include mobile {
+    height: 48px;
+    padding: 0 18px;
+    font-size: 13px;
+  }
+}
+
+.btn {
+  height: 56px !important;
+
+  @include mobile {
+    height: 48px !important;
+    padding: 0 18px !important;
+    font-size: 12px !important;
+  }
+}
+
+.short {
+  display: none;
+}
+
+@include mobile {
+  .full {
+    display: none;
+  }
+  .short {
+    display: inline;
+  }
+}
+
+.thanks {
+  flex: 1;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  animation: thanksIn 0.6s $ease-out both;
+}
+
+.small {
+  font-size: 12px;
+  opacity: 0.7;
+  max-width: 200px;
+  line-height: 1.4;
+
+  @include mobile {
+    display: none;
+  }
+}
+
+@keyframes thanksIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}

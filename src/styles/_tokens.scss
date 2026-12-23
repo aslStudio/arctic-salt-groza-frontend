@@ -1,0 +1,82 @@
+// Дизайн-токены (из макета «Главная — нейтрально»)
+$ink: #1e2830;
+$paper: #f0eee9;
+$paper-light: #f7f6f2;
+$stone: #dad8d2;
+$salt: #d9d6ce;
+$cork: #cdb89a;
+
+$line: rgba(30, 40, 48, 0.55);
+$line-soft: rgba(30, 40, 48, 0.45);
+
+$font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+$font-serif: 'Oranienbaum', Georgia, serif;
+
+$ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+$ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+$pad: 48px;
+$pad-m: 16px;
+
+$bp-mobile: 767px;
+$bp-tablet: 1100px;
+
+@mixin mobile {
+  @media (max-width: $bp-mobile) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (max-width: $bp-tablet) {
+    @content;
+  }
+}
+
+@mixin hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+@mixin dashed-top {
+  border-top: 1px dashed $line;
+}
+
+@mixin underline-link {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 4px;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  background: linear-gradient($ink, $ink) left bottom / 100% 1.5px no-repeat;
+  transition:
+    background-size 0.5s $ease-out,
+    letter-spacing 0.4s $ease-out;
+
+  @include hover {
+    animation: underline-swipe 0.7s $ease-out;
+  }
+
+  @keyframes underline-swipe {
+    0% {
+      background-size: 100% 1.5px;
+      background-position: right bottom;
+    }
+    45% {
+      background-size: 0 1.5px;
+      background-position: right bottom;
+    }
+    46% {
+      background-position: left bottom;
+    }
+    100% {
+      background-size: 100% 1.5px;
+      background-position: left bottom;
+    }
+  }
+}

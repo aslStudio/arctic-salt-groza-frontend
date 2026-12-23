@@ -1,0 +1,244 @@
+@use '../../styles/tokens' as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 88px;
+  padding: 0 $pad;
+  background: rgba($paper, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px dashed $line;
+  transition:
+    transform 0.45s $ease-out,
+    height 0.35s $ease-out;
+
+  @include mobile {
+    height: 64px;
+    padding: 0 $pad-m;
+  }
+}
+
+.scrolled {
+  height: 72px;
+  @include mobile {
+    height: 60px;
+  }
+}
+
+.hidden {
+  transform: translateY(-100%);
+}
+
+.nav {
+  display: flex;
+  gap: 36px;
+  font-size: 15px;
+
+  @include tablet {
+    gap: 20px;
+  }
+  @include mobile {
+    display: none;
+  }
+}
+
+.navLink {
+  position: relative;
+  padding: 4px 0;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1.5px;
+    background: $ink;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s $ease-out;
+  }
+
+  @include hover {
+    &::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+  }
+}
+
+.burger {
+  display: none;
+  width: 32px;
+  height: 32px;
+  position: relative;
+
+  span {
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    height: 1.6px;
+    background: $ink;
+    transition:
+      transform 0.4s $ease-out,
+      opacity 0.2s;
+  }
+  span:nth-child(1) {
+    top: 9px;
+  }
+  span:nth-child(2) {
+    top: 15px;
+  }
+  span:nth-child(3) {
+    top: 21px;
+  }
+
+  @include mobile {
+    display: block;
+  }
+}
+
+.burgerOpen {
+  span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+  span:nth-child(2) {
+    opacity: 0;
+  }
+  span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+}
+
+.logo img {
+  height: 52px;
+  transition: height 0.35s $ease-out;
+
+  .scrolled & {
+    height: 44px;
+  }
+
+  @include mobile {
+    height: 36px !important;
+  }
+}
+
+.right {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+}
+
+.search,
+.cart {
+  height: 44px;
+  border: 1.5px solid $ink;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background 0.25s,
+    color 0.25s;
+
+  @include hover {
+    background: $ink;
+    color: $paper;
+  }
+}
+
+.search {
+  width: 44px;
+  border-radius: 50%;
+  @include mobile {
+    display: none;
+  }
+}
+
+.cart {
+  padding: 0 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  gap: 8px;
+  white-space: pre;
+
+  @include mobile {
+    height: 38px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+}
+
+.cartLabel {
+  @include mobile {
+    display: none;
+  }
+}
+
+.bump {
+  display: inline-block;
+  animation: bump 0.5s $ease-spring;
+}
+
+@keyframes bump {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.45);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.drawer {
+  position: fixed;
+  inset: 64px 0 0;
+  z-index: 40;
+  background: $paper;
+  padding: 32px $pad-m;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.55s $ease-out;
+  pointer-events: none;
+
+  nav {
+    display: flex;
+    flex-direction: column;
+  }
+
+  a {
+    font-family: $font-serif;
+    font-size: 44px;
+    line-height: 1.25;
+    padding: 6px 0;
+    border-bottom: 1px dashed $line;
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.5s $ease-out,
+      transform 0.5s $ease-out;
+  }
+
+  p {
+    font-size: 12px;
+    opacity: 0.7;
+  }
+}
+
+.drawerOpen {
+  clip-path: inset(0 0 0 0);
+  pointer-events: auto;
+
+  a {
+    opacity: 1;
+    transform: none;
+  }
+}
